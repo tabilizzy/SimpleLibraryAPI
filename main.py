@@ -8,9 +8,9 @@ app = FastAPI(title="Library API")
 
 
 class BookCreate(BaseModel):
-    title: str = Field(..., min_length=1, description="Title is required")
-    author: str = Field(..., min_length=1, description="Author is required")
-    isbn: str = Field(..., description="ISBN must be exactly 10 or 13 digits")
+    title: str
+    author: str
+    isbn: str
 
     # Regular expression validation for 10 or 13 digit strings
     @field_validator('isbn')
